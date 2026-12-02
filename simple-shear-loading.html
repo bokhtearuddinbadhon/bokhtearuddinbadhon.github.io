@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Study 6 | Simple Shear Loading of a Mild-Steel Block</title>
+<meta content="I applied a tangential load to a mild-steel block in Fusion 360, checked how mesh refinement affected the central shear stress and compared four load cases with hand calculations." name="description"/>
+<link href="https://bokhtearuddinbadhon.github.io/simple-shear-loading.html" rel="canonical"/>
+<link href="style.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body{background:#080d1a!important;color:#e2e8f0;min-height:100vh;margin:0}
+        .fea-wrap{max-width:1120px;margin:58px auto 70px;padding:0 24px;position:relative;z-index:1;line-height:1.65}
+        .fea-back{color:#f59e0b;text-decoration:none;font-weight:700;display:inline-flex;gap:9px;align-items:center;margin-bottom:25px}
+        .fea-kicker{color:#22d3ee;text-transform:uppercase;letter-spacing:.16em;font:700 .8rem/1.5 monospace}
+        .fea-wrap h1{font-size:clamp(2rem,4.5vw,3.2rem);line-height:1.12;color:#fff;margin:10px 0 12px}
+        .fea-lead{max-width:850px;color:#b6c4d4;font-size:1.08rem;margin:0 0 22px}
+        .fea-actions{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 30px}
+        .fea-btn{display:inline-flex;align-items:center;gap:9px;border-radius:9px;padding:11px 16px;text-decoration:none;font-weight:800;border:1px solid #f59e0b;color:#101827;background:#f59e0b}
+        .fea-btn.secondary{color:#dff9ff;background:#0c1c2e;border-color:#22d3ee}
+        .fea-btn:hover,.fea-btn:focus-visible{filter:brightness(1.08);outline:2px solid #fff;outline-offset:2px}
+        .fea-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:0 0 30px}
+        .fea-stat{padding:18px;border:1px solid rgba(34,211,238,.24);border-radius:12px;background:rgba(17,31,49,.88)}
+        .fea-stat strong{display:block;color:#f59e0b;font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+        .fea-stat span{display:block;color:#fff;font-size:1.25rem;font-weight:800;line-height:1.25}
+        .fea-panel{padding:24px;margin:22px 0;border:1px solid rgba(255,255,255,.1);border-radius:15px;background:rgba(15,23,42,.85);box-shadow:0 12px 32px rgba(0,0,0,.2)}
+        .fea-panel h2{margin:0 0 15px;color:#fff;font-size:1.45rem}
+        .fea-panel h3{color:#f59e0b;margin:19px 0 6px;font-size:1.05rem}
+        .fea-panel p{color:#c1ccda;margin:8px 0 13px}
+        .fea-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+        .fea-grid ul{color:#c1ccda;margin:8px 0;padding-left:21px;line-height:1.8}
+        .fea-warning{border-left:4px solid #f59e0b;padding:12px 15px;background:rgba(245,158,11,.08);color:#e6edf5;border-radius:0 8px 8px 0;margin-top:16px}
+        .fea-viewer{overflow:hidden;border:1px solid rgba(34,211,238,.3);border-radius:12px;background:#111c2b}
+        .fea-viewer iframe{width:100%;height:min(72vw,740px);min-height:430px;border:0;display:block;background:#182235}
+        .fea-viewer-note{padding:12px 16px;color:#aebccd;font-size:.92rem}
+        .fea-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+        .fea-figure{margin:0;overflow:hidden;background:#0a1220;border:1px solid rgba(255,255,255,.12);border-radius:12px}
+        .fea-figure img{width:100%;height:auto;display:block;background:#fff}
+        .fea-figure figcaption{padding:12px 14px;color:#b9c6d5;font-size:.92rem}
+        .fea-footer{color:#8092a8;font-size:.9rem;margin-top:28px}
+        @media(max-width:780px){.fea-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.fea-grid,.fea-gallery{grid-template-columns:1fr}.fea-wrap{padding:0 17px;margin-top:38px}.fea-viewer iframe{height:70vh;min-height:380px}}
+        @media(max-width:420px){.fea-stats{grid-template-columns:1fr}.fea-actions{display:grid}.fea-btn{justify-content:center}}
+    </style>
+</head>
+<body>
+<main class="fea-wrap">
+<a class="fea-back" href="hook-fea.html#study-6"><i aria-hidden="true" class="fa-solid fa-arrow-left"></i> Back to FEA &amp; Simulation studies</a>
+<div class="fea-kicker">FEA &amp; simulation / Study 6</div>
+<h1>Simple Shear Loading of a Mild-Steel Block</h1>
+<p class="fea-lead">I applied a tangential load to a mild-steel block in Fusion 360, checked how mesh refinement affected the central shear stress and compared four load cases with hand calculations.</p>
+<div class="fea-actions">
+<a class="fea-btn" href="simple-shear-loading.pdf" rel="noopener" target="_blank"><i aria-hidden="true" class="fa-solid fa-file-pdf"></i> View slide deck</a>
+<a class="fea-btn secondary" download="" href="simple-shear-loading.pdf">Download PDF</a>
+</div>
+<section aria-label="Study 6 results" class="fea-stats"><div class="fea-stat"><strong>Tangential force</strong><span>8 kN</span></div><div class="fea-stat"><strong>Nominal shear</strong><span>5.00 MPa</span></div><div class="fea-stat"><strong>Centre XZ shear</strong><span>7.211 MPa</span></div><div class="fea-stat"><strong>Final mesh size</strong><span>2 mm</span></div></section>
+<section aria-labelledby="setup" class="fea-panel"><h2 id="setup">Model and analysis setup</h2><div class="fea-grid"><div><h3>Geometry and boundary conditions</h3><ul><li>40 × 40 mm loaded face and 20 mm block height</li><li>Bottom face fixed in all three directions and side faces free</li><li>Force distributed over the top face in the +X direction</li></ul></div><div><h3>Mesh and load studies</h3><ul><li>Four mesh sizes at 8 kN: 10, 5, 3 and 2 mm</li><li>XZ shear sampled at the block centre and total displacement at the top-face centre</li><li>2, 4, 6 and 8 kN load cases on the 2 mm mesh</li></ul></div></div></section>
+<section aria-labelledby="results" class="fea-panel"><h2 id="results">Results and mechanical interpretation</h2><h3>How sensitive was central shear to the mesh?</h3><p>Refining from 3 to 2 mm increased the element count from 6,084 to 24,000. Central shear changed from 7.216 to 7.211 MPa, a difference of 0.069%. The refined value was 44.2% above the nominal 5.00 MPa. The probe samples one point, while force divided by area gives the section average.</p><h3>How did the block respond to load?</h3><p>Central shear rose from 1.803 MPa at 2 kN to 7.211 MPa at 8 kN. Doubling the load from 2 to 4 kN also doubled the measured top displacement, from 0.0004142 to 0.0008283 mm.</p><div class="fea-warning"><strong>Scope and limits.</strong> The mesh check applies to central shear. The top displacement rounded to 0.002 mm on all four meshes at 8 kN. The baseline von Mises reading also needs a repeat probe because it falls below the minimum implied by the recorded shear at the same point.</div></section>
+<section aria-labelledby="evidence" class="fea-panel"><h2 id="evidence">Fusion 360 evidence</h2><div class="fea-gallery"><figure class="fea-figure"><a href="simple-shear/geometry.webp" rel="noopener" target="_blank"><img alt="The 40 × 40 × 20 mm mild-steel block has a mass of 251.20 g." loading="lazy" src="simple-shear/geometry.webp"/></a><figcaption>The 40 × 40 × 20 mm mild-steel block has a mass of 251.20 g.</figcaption></figure>
+<figure class="fea-figure"><a href="simple-shear/load.webp" rel="noopener" target="_blank"><img alt="An 8 kN force acts along +X across the top face." loading="lazy" src="simple-shear/load.webp"/></a><figcaption>An 8 kN force acts along +X across the top face.</figcaption></figure>
+<figure class="fea-figure"><a href="simple-shear/mesh.webp" rel="noopener" target="_blank"><img alt="The 2 mm mesh contains 24,000 elements." loading="lazy" src="simple-shear/mesh.webp"/></a><figcaption>The 2 mm mesh contains 24,000 elements.</figcaption></figure>
+<figure class="fea-figure"><a href="simple-shear/displacement.webp" rel="noopener" target="_blank"><img alt="At 8 kN, Fusion displays 0.002 mm total displacement at the top-centre probe." loading="lazy" src="simple-shear/displacement.webp"/></a><figcaption>At 8 kN, Fusion displays 0.002 mm total displacement at the top-centre probe.</figcaption></figure>
+<figure class="fea-figure"><a href="simple-shear/shear.webp" rel="noopener" target="_blank"><img alt="At the block centre, the 2 mm mesh gives an XZ shear stress of 7.211 MPa." loading="lazy" src="simple-shear/shear.webp"/></a><figcaption>At the block centre, the 2 mm mesh gives an XZ shear stress of 7.211 MPa.</figcaption></figure>
+<figure class="fea-figure"><a href="simple-shear/convergence.webp" rel="noopener" target="_blank"><img alt="Central shear changes by 0.005 MPa between the two finest meshes. The displacement values are rounded." loading="lazy" src="simple-shear/convergence.webp"/></a><figcaption>Central shear changes by 0.005 MPa between the two finest meshes. The displacement values are rounded.</figcaption></figure></div></section>
+<section aria-labelledby="fea-deck-title" class="fea-panel">
+<h2 id="fea-deck-title">Slide deck</h2>
+<div class="fea-viewer">
+<iframe loading="lazy" src="simple-shear-loading.pdf" title="Simple shear loading slide deck"></iframe>
+<div class="fea-viewer-note">If the preview does not load in your browser, use “View slide deck” or download the PDF above.</div>
+</div>
+</section>
+<p class="fea-footer">Coursework case study based on my CW1 Task 5 Fusion 360 model, simulation results and analytical checks.</p>
+</main>
+</body>
+</html>
