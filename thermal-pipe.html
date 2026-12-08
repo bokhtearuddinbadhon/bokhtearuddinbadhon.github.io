@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Study 7 | Steady-State Thermal Analysis of a Pipe with Heat-Sink Fins</title>
+<meta content="I compared temperature fields in a plain cylinder and a three-fin design using Fusion 360, then checked the baseline against an analytical fin model." name="description"/>
+<link href="https://bokhtearuddinbadhon.github.io/thermal-pipe.html" rel="canonical"/>
+<link href="style.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body{background:#080d1a!important;color:#e2e8f0;min-height:100vh;margin:0}
+        .fea-wrap{max-width:1120px;margin:58px auto 70px;padding:0 24px;position:relative;z-index:1;line-height:1.65}
+        .fea-back{color:#f59e0b;text-decoration:none;font-weight:700;display:inline-flex;gap:9px;align-items:center;margin-bottom:25px}
+        .fea-kicker{color:#22d3ee;text-transform:uppercase;letter-spacing:.16em;font:700 .8rem/1.5 monospace}
+        .fea-wrap h1{font-size:clamp(2rem,4.5vw,3.2rem);line-height:1.12;color:#fff;margin:10px 0 12px}
+        .fea-lead{max-width:850px;color:#b6c4d4;font-size:1.08rem;margin:0 0 22px}
+        .fea-actions{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 30px}
+        .fea-btn{display:inline-flex;align-items:center;gap:9px;border-radius:9px;padding:11px 16px;text-decoration:none;font-weight:800;border:1px solid #f59e0b;color:#101827;background:#f59e0b}
+        .fea-btn.secondary{color:#dff9ff;background:#0c1c2e;border-color:#22d3ee}
+        .fea-btn:hover,.fea-btn:focus-visible{filter:brightness(1.08);outline:2px solid #fff;outline-offset:2px}
+        .fea-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:0 0 30px}
+        .fea-stat{padding:18px;border:1px solid rgba(34,211,238,.24);border-radius:12px;background:rgba(17,31,49,.88)}
+        .fea-stat strong{display:block;color:#f59e0b;font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+        .fea-stat span{display:block;color:#fff;font-size:1.25rem;font-weight:800;line-height:1.25}
+        .fea-panel{padding:24px;margin:22px 0;border:1px solid rgba(255,255,255,.1);border-radius:15px;background:rgba(15,23,42,.85);box-shadow:0 12px 32px rgba(0,0,0,.2)}
+        .fea-panel h2{margin:0 0 15px;color:#fff;font-size:1.45rem}
+        .fea-panel h3{color:#f59e0b;margin:19px 0 6px;font-size:1.05rem}
+        .fea-panel p{color:#c1ccda;margin:8px 0 13px}
+        .fea-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+        .fea-grid ul{color:#c1ccda;margin:8px 0;padding-left:21px;line-height:1.8}
+        .fea-warning{border-left:4px solid #f59e0b;padding:12px 15px;background:rgba(245,158,11,.08);color:#e6edf5;border-radius:0 8px 8px 0;margin-top:16px}
+        .fea-viewer{overflow:hidden;border:1px solid rgba(34,211,238,.3);border-radius:12px;background:#111c2b}
+        .fea-viewer iframe{width:100%;height:min(72vw,740px);min-height:430px;border:0;display:block;background:#182235}
+        .fea-viewer-note{padding:12px 16px;color:#aebccd;font-size:.92rem}
+        .fea-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+        .fea-figure{margin:0;overflow:hidden;background:#0a1220;border:1px solid rgba(255,255,255,.12);border-radius:12px}
+        .fea-figure img{width:100%;height:auto;display:block;background:#fff}
+        .fea-figure figcaption{padding:12px 14px;color:#b9c6d5;font-size:.92rem}
+        .fea-footer{color:#8092a8;font-size:.9rem;margin-top:28px}
+        @media(max-width:780px){.fea-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.fea-grid,.fea-gallery{grid-template-columns:1fr}.fea-wrap{padding:0 17px;margin-top:38px}.fea-viewer iframe{height:70vh;min-height:380px}}
+        @media(max-width:420px){.fea-stats{grid-template-columns:1fr}.fea-actions{display:grid}.fea-btn{justify-content:center}}
+    </style>
+</head>
+<body>
+<main class="fea-wrap">
+<a class="fea-back" href="hook-fea.html#study-7"><i aria-hidden="true" class="fa-solid fa-arrow-left"></i> Back to FEA &amp; Simulation studies</a>
+<div class="fea-kicker">FEA &amp; simulation / Study 7</div>
+<h1>Steady-State Thermal Analysis of a Pipe with Heat-Sink Fins</h1>
+<p class="fea-lead">I compared temperature fields in a plain cylinder and a three-fin design using Fusion 360, then checked the baseline against an analytical fin model.</p>
+<div class="fea-actions">
+<a class="fea-btn" href="thermal-pipe.pdf" rel="noopener" target="_blank"><i aria-hidden="true" class="fa-solid fa-file-pdf"></i> View slide deck</a>
+<a class="fea-btn secondary" download="" href="thermal-pipe.pdf">Download PDF</a>
+</div>
+<section aria-label="Study 7 results" class="fea-stats"><div class="fea-stat"><strong>Heated end</strong><span>50 °C</span></div><div class="fea-stat"><strong>Ambient air</strong><span>20 °C</span></div><div class="fea-stat"><strong>Plain minimum</strong><span>45.934 °C</span></div><div class="fea-stat"><strong>Finned minimum</strong><span>44.73 °C</span></div></section>
+<section class="fea-panel"><h2>Model and analysis setup</h2><p>I held one end of a 150 mm long, 25.4 mm diameter solid cylinder at 50 °C and modelled convection to air at 20 °C. I then added three annular fins and compared the steady-state temperature fields.</p></section>
+<section class="fea-panel"><h2>Results and engineering interpretation</h2><p>The fins increased the available lateral surface area by 121.8%. The lowest recorded temperature fell by 1.20 °C and moved from the free end towards the third fin.</p><p>To isolate the effect of the fins, I would verify the material conductivity and convection coverage in both studies, refine the mesh and compare total heat flow at the heated face.</p></section>
+<section class="fea-panel"><h2>Fusion 360 evidence</h2><div class="fea-gallery"><figure class="fea-figure"><a href="thermal-pipe/geometry.webp" target="_blank" rel="noopener"><img loading="lazy" src="thermal-pipe/geometry.webp" alt="Three annular fins, each 60 mm in diameter and 2 mm thick, spaced at a 10 mm pitch."/></a><figcaption>Three annular fins, each 60 mm in diameter and 2 mm thick, spaced at a 10 mm pitch.</figcaption></figure><figure class="fea-figure"><a href="thermal-pipe/loads.webp" target="_blank" rel="noopener"><img loading="lazy" src="thermal-pipe/loads.webp" alt="The convection setup shows nine selected faces at 5 W/(m²·K) in air at 20 °C."/></a><figcaption>The convection setup shows nine selected faces at 5 W/(m²·K) in air at 20 °C.</figcaption></figure><figure class="fea-figure"><a href="thermal-pipe/mesh.webp" target="_blank" rel="noopener"><img loading="lazy" src="thermal-pipe/mesh.webp" alt="The mesh around the thin fins and their junctions with the cylinder."/></a><figcaption>The mesh around the thin fins and their junctions with the cylinder.</figcaption></figure><figure class="fea-figure"><a href="thermal-pipe/plain.webp" target="_blank" rel="noopener"><img loading="lazy" src="thermal-pipe/plain.webp" alt="The plain cylinder reaches its minimum of 319.084 K (45.934 °C) at the free end."/></a><figcaption>The plain cylinder reaches its minimum of 319.084 K (45.934 °C) at the free end.</figcaption></figure><figure class="fea-figure"><a href="thermal-pipe/finned.webp" target="_blank" rel="noopener"><img loading="lazy" src="thermal-pipe/finned.webp" alt="The revised model reaches 44.73 °C near the third fin. This plot uses a different colour scale."/></a><figcaption>The revised model reaches 44.73 °C near the third fin. This plot uses a different colour scale.</figcaption></figure></div></section><section aria-labelledby="fea-deck-title" class="fea-panel">
+<h2 id="fea-deck-title">Slide deck</h2>
+<div class="fea-viewer">
+<iframe loading="lazy" src="thermal-pipe.pdf" title="Thermal pipe slide deck"></iframe>
+<div class="fea-viewer-note">If the preview does not load in your browser, use “View slide deck” or download the PDF above.</div>
+</div>
+</section>
+<p class="fea-footer">Coursework case study based on my CW1 Task 6 Fusion 360 model, simulation results and analytical checks.</p>
+</main>
+</body>
+</html>
